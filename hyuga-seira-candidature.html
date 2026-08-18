@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidature — Hyûga Seira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FCF3F6;
+    --bg-alt: #F8E7ED;
+    --ink: #3B2530;
+    --ink-soft: #7A5A66;
+    --ink-faint: #A88993;
+    --pink: #E7A9BF;
+    --pink-deep: #B5647E;
+    --pink-pale: #F6DAE4;
+    --byakugan: #DCE6F2;
+    --byakugan-line: #B9CBE0;
+    --line: rgba(59,37,48,0.12);
+    --shadow: 0 20px 60px rgba(181,100,126,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--pink); color:#fff; }
+
+  h1,h2,h3,.serif{ font-family:'Cormorant Garamond', serif; font-weight:500; }
+  .kanji{ font-family:'Noto Serif JP', serif; }
+
+  a{ color:inherit; }
+
+  /* ---------- Petals ---------- */
+  #petals{
+    position:fixed; inset:0; pointer-events:none; z-index:40; overflow:hidden;
+  }
+  .petal{
+    position:absolute; top:-5vh; will-change:transform, opacity;
+    opacity:0.85;
+    animation-name: fall, sway;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+  }
+  .petal svg{ display:block; }
+  @keyframes fall{
+    to{ transform: translateY(112vh); }
+  }
+  @keyframes sway{
+    0%,100%{ margin-left:0px; }
+    50%{ margin-left:40px; }
+  }
+
+  /* ---------- Layout helpers ---------- */
+  .wrap{ max-width:920px; margin:0 auto; padding:0 28px; }
+  section{ position:relative; padding:120px 0; }
+  .eyebrow{
+    text-transform:uppercase; letter-spacing:0.28em; font-size:0.72rem;
+    color:var(--pink-deep); font-weight:500; margin-bottom:18px; display:block;
+  }
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- Byakugan divider (signature element) ---------- */
+  .byakugan{
+    width:120px; height:120px; margin:0 auto; display:block; opacity:0.9;
+  }
+  .byakugan circle, .byakugan line, .byakugan path{
+    stroke:var(--byakugan-line);
+  }
+  .byakugan .iris{ fill:var(--byakugan); stroke:var(--pink-deep); stroke-width:1; }
+  .byakugan .vein{
+    stroke-width:1.1; fill:none;
+    stroke-dasharray:40; stroke-dashoffset:40;
+    transition: stroke-dashoffset 1.4s ease;
+  }
+  .byakugan.active .vein{ stroke-dashoffset:0; }
+  .divider{ display:flex; align-items:center; justify-content:center; padding:60px 0; }
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative; padding:40px 28px;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 12%, var(--bg-alt) 0%, transparent 70%),
+      var(--bg);
+  }
+  .hero-kanji{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    font-size:clamp(280px, 42vw, 620px); color:var(--pink-pale); opacity:0.55;
+    line-height:1; user-select:none; pointer-events:none; z-index:0;
+  }
+  .hero-inner{ position:relative; z-index:1; }
+  .hero-eyebrow{
+    font-family:'Jost', sans-serif; letter-spacing:0.35em; text-transform:uppercase;
+    font-size:0.75rem; color:var(--pink-deep); margin-bottom:28px; font-weight:500;
+  }
+  .hero h1{
+    font-size:clamp(3rem, 8vw, 6.2rem); font-weight:500; letter-spacing:0.01em;
+    color:var(--ink); margin-bottom:6px;
+  }
+  .hero .surname{ display:block; font-style:italic; color:var(--pink-deep); font-size:0.5em; margin-top:6px;}
+  .hero-sub{
+    margin-top:26px; font-size:1.05rem; color:var(--ink-soft); letter-spacing:0.04em;
+  }
+  .hero-quote{
+    max-width:560px; margin:48px auto 0; font-family:'Cormorant Garamond', serif;
+    font-style:italic; font-size:1.35rem; color:var(--ink-soft); line-height:1.6;
+  }
+  .hero-tags{
+    margin-top:40px; display:flex; gap:14px; flex-wrap:wrap; justify-content:center;
+  }
+  .tag{
+    border:1px solid var(--line); padding:8px 20px; border-radius:999px;
+    font-size:0.78rem; letter-spacing:0.06em; color:var(--ink-soft); background:rgba(255,255,255,0.5);
+    backdrop-filter:blur(4px);
+  }
+  .scroll-cue{
+    position:absolute; bottom:38px; left:50%; transform:translateX(-50%);
+    font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--ink-faint);
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+  }
+  .scroll-cue .line{ width:1px; height:40px; background:linear-gradient(var(--pink-deep), transparent); animation:pulseLine 2.4s ease-in-out infinite; }
+  @keyframes pulseLine{ 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+  /* ---------- Section titles ---------- */
+  .section-title{ font-size:clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom:44px; }
+  .section-title span{ color:var(--pink-deep); }
+
+  /* ---------- HRP box ---------- */
+  .hrp-box{
+    background:var(--bg-alt); border-radius:4px; padding:36px 40px; border:1px solid var(--line);
+  }
+  .hrp-row{ display:flex; justify-content:space-between; gap:24px; margin-top:18px; flex-wrap:wrap; }
+  .hrp-item .label{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--pink-deep); margin-bottom:6px; }
+  .hrp-item .val{ font-family:'Cormorant Garamond',serif; font-size:1.3rem; }
+
+  /* ---------- Identity grid ---------- */
+  .id-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:2px; overflow:hidden;
+  }
+  .id-cell{ background:var(--bg); padding:26px 22px; }
+  .id-cell .label{ font-size:0.68rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--ink-faint); margin-bottom:8px;}
+  .id-cell .val{ font-family:'Cormorant Garamond',serif; font-size:1.35rem; }
+
+  /* ---------- Psychology ---------- */
+  .psych{ display:grid; grid-template-columns:1fr 1.3fr; gap:56px; align-items:start; }
+  .psych-portrait{
+    aspect-ratio:3/4; border-radius:4px; overflow:hidden; position:relative;
+    background:linear-gradient(160deg, var(--pink-pale), var(--byakugan) 130%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow);
+  }
+  .psych-portrait .cap{
+    position:absolute; bottom:0; left:0; right:0; padding:18px 20px;
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-size:0.95rem;
+    color:var(--ink); background:linear-gradient(transparent, rgba(252,243,246,0.92) 55%);
+  }
+  .psych-title{ font-size:2rem; margin-bottom:18px; }
+  .psych p{ color:var(--ink-soft); margin-bottom:16px; font-size:1.02rem; }
+
+  /* ---------- Techniques ---------- */
+  .tech-list{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); }
+  .tech{
+    background:var(--bg); padding:38px 40px; display:grid; grid-template-columns:200px 1fr; gap:32px;
+    transition:background 0.4s ease;
+  }
+  .tech:hover{ background:var(--bg-alt); }
+  .tech .kind{ font-size:0.7rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--pink-deep); margin-bottom:8px;}
+  .tech .name{ font-family:'Cormorant Garamond', serif; font-size:1.5rem; }
+  .tech p{ color:var(--ink-soft); }
+
+  /* ---------- Lore ---------- */
+  .lore-figure{
+    width:100%; aspect-ratio:16/8; border-radius:4px; margin-bottom:40px;
+    background:linear-gradient(120deg, var(--byakugan), var(--pink-pale) 70%);
+    position:relative; overflow:hidden; box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lore-quote{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-size:1.5rem;
+    color:var(--ink); text-align:center; padding:24px 48px; line-height:1.5;
+  }
+  .lore p{ color:var(--ink-soft); margin-bottom:18px; font-size:1.03rem; }
+  .lore strong{ color:var(--ink); font-weight:500; }
+
+  /* ---------- Objectifs ---------- */
+  .obj-group{ margin-bottom:52px; }
+  .obj-group .eyebrow{ margin-bottom:26px; }
+  .obj-card{
+    border-left:2px solid var(--pink); padding:6px 0 6px 28px; margin-bottom:34px;
+  }
+  .obj-card h3{ font-size:1.35rem; margin-bottom:8px; }
+  .obj-card p{ color:var(--ink-soft); }
+
+  /* ---------- Secret ---------- */
+  .secret{
+    background:var(--ink); color:var(--bg-alt); border-radius:4px; padding:52px 48px;
+    position:relative; overflow:hidden;
+  }
+  .secret::before{
+    content:'秘'; position:absolute; right:-10px; bottom:-40px; font-size:220px;
+    font-family:'Noto Serif JP', serif; color:rgba(247,218,228,0.06); pointer-events:none;
+  }
+  .secret .eyebrow{ color:var(--pink); }
+  .secret h3{ font-size:1.6rem; margin-bottom:14px; color:#fff; }
+  .secret p{ color:rgba(248,231,237,0.75); margin-bottom:16px; max-width:640px; }
+
+  /* ---------- Footer ---------- */
+  footer{ text-align:center; padding:80px 28px 60px; color:var(--ink-faint); font-size:0.85rem; letter-spacing:0.06em; }
+  footer .kanji{ font-size:1.4rem; color:var(--pink-deep); display:block; margin-bottom:14px; }
+
+  @media (max-width:760px){
+    .id-grid{ grid-template-columns:1fr 1fr; }
+    .psych{ grid-template-columns:1fr; }
+    .tech{ grid-template-columns:1fr; gap:10px; }
+    section{ padding:80px 0; }
+    .hrp-row{ flex-direction:column; gap:18px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="petals"></div>
+
+<header class="hero">
+  <div class="hero-kanji kanji">静</div>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Candidature de Clan · ATG Naruto RP</span>
+    <h1>Hyûga<span class="surname">Seira</span></h1>
+    <p class="hero-sub">Clan Hyûga · Konohagakure no Sato · Pays du Feu</p>
+    <p class="hero-quote">« Les carpes les plus courageuses remontent le courant pour devenir des dragons.<br>Peu importe les obstacles, j'avancerai. »</p>
+    <div class="hero-tags">
+      <span class="tag">Byakugan</span>
+      <span class="tag">Jûken</span>
+      <span class="tag">Branche Principale</span>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Défiler</span><span class="line"></span></div>
+</header>
+
+<main>
+
+  <div class="divider"><svg class="byakugan" viewBox="0 0 120 120"><g></g></svg></div>
+
+  <!-- Identity -->
+  <section>
+    <div class="wrap reveal">
+      <span class="eyebrow">Roleplay</span>
+      <h2 class="section-title">Identité <span>&amp; Statut</span></h2>
+      <div class="id-grid">
+        <div class="id-cell"><div class="label">Nom complet</div><div class="val">Hyûga Seira</div></div>
+        <div class="id-cell"><div class="label">Âge RP</div><div class="val">6 ans</div></div>
+        <div class="id-cell"><div class="label">Rang souhaité</div><div class="val">Genin aspirant</div></div>
+        <div class="id-cell"><div class="label">Affiliation</div><div class="val">Clan Hyûga · Branche Principale</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Psychology -->
+  <section style="background:var(--bg-alt)">
+    <div class="wrap reveal">
+      <span class="eyebrow">Psychologie</span>
+      <div class="psych">
+        <div class="psych-portrait">
+          <span class="cap">Hyûga Seira — le calme qui observe avant d'agir</span>
+        </div>
+        <div>
+          <h3 class="psych-title">La Sérénité du Temple</h3>
+          <p>
+            Élevée au sein de la branche principale du clan Hyûga, dans le respect des traditions et la
+            discipline, Seira a grandi loin du tumulte — bercée par le calme des jardins du temple, le bruit
+            de l'eau et le silence des heures passées sous les arbres.
+          </p>
+          <p>
+            Discrète et peu encline à s'imposer, elle préfère écouter, observer et apprendre plutôt que
+            prendre la parole devant les autres. Sa réserve cache pourtant une détermination sincère :
+            elle veut devenir, pas à pas, une kunoichi dont son clan et son village pourront être fiers.
+          </p>
+          <p>
+            Gentille, respectueuse et serviable, elle accorde une grande importance à la manière dont elle
+            traite les autres et préfère aider quelqu'un en difficulté plutôt que d'en attendre quelque chose
+            en retour. Elle est fascinée par les petits détails que les autres ignorent — le vent dans les
+            arbres, le bruit de la pluie, les fleurs — et prend toujours quelques instants pour observer avant
+            d'agir.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><svg class="byakugan" viewBox="0 0 120 120"><g></g></svg></div>
+
+  <!-- Lore -->
+  <section>
+    <div class="wrap reveal">
+      <span class="eyebrow">Lore</span>
+      <h2 class="section-title">Histoire de <span>Hyûga Seira</span></h2>
+      <div class="lore-figure">
+        <p class="lore-quote">« Près du temple se trouvait un bassin où nageaient de vieilles carpes koï.<br>Les plus courageuses remontaient le courant pour devenir des dragons. »</p>
+      </div>
+      <div class="lore">
+        <p>
+          Seira a grandi au sein du clan Hyûga, entourée par les traditions et les enseignements propres à la
+          <strong>branche principale</strong>. Dès son enfance, elle fut sensibilisée à l'importance du respect,
+          de la discipline et de la maîtrise de soi.
+        </p>
+        <p>
+          Le temple du clan fut longtemps son refuge : elle pouvait y rester de longues heures à observer les
+          jardins, écouter le bruit de l'eau, ou simplement s'asseoir sous les arbres — déposant parfois
+          quelques fleurs devant les autels lorsqu'elle en trouvait de belles durant ses promenades.
+        </p>
+        <p>
+          En grandissant, elle entendit les récits des anciens sur l'histoire du clan, ses alliances, ses
+          sacrifices et les tragédies qui l'avaient marqué. Elle comprit alors que porter le
+          <strong>Byakugan</strong> était autant un honneur qu'une responsabilité, et développa un profond
+          respect pour son héritage et pour la <strong>Volonté du Feu</strong>.
+        </p>
+        <p>
+          Aujourd'hui, elle souhaite quitter le calme du temple pour suivre la voie des ninjas — sans chercher
+          les honneurs ni les privilèges liés à son nom, mais avec l'ambition simple de devenir une femme
+          capable de protéger Konoha, les siens, et de faire honneur à ses ancêtres.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><svg class="byakugan" viewBox="0 0 120 120"><g></g></svg></div>
+
+  <!-- Objectifs -->
+  <section>
+    <div class="wrap reveal">
+      <span class="eyebrow">Trajectoire</span>
+      <h2 class="section-title">Objectifs <span>RP</span></h2>
+
+      <div class="obj-group">
+        <span class="eyebrow" style="color:var(--ink-faint)">Court Terme — Les Premiers Pas Hors du Temple</span>
+        <div class="obj-card">
+          <h3>Apprivoiser le Byakugan</h3>
+          <p>Maîtriser les bases du Jûken et améliorer son contrôle du chakra pour progresser efficacement dans ses entraînements.</p>
+        </div>
+        <div class="obj-card">
+          <h3>Trouver sa place</h3>
+          <p>Prendre davantage confiance en elle et s'intégrer au sein du clan et de Konoha.</p>
+        </div>
+        <div class="obj-card">
+          <h3>Rester utile aux autres</h3>
+          <p>Continuer d'aider les personnes qui en auront besoin, même dans les petites choses.</p>
+        </div>
+      </div>
+
+      <div class="obj-group">
+        <span class="eyebrow" style="color:var(--ink-faint)">Moyen Terme — Le Courant à Remonter</span>
+        <div class="obj-card">
+          <h3>Devenir une kunoichi de confiance</h3>
+          <p>Maîtriser différentes techniques propres au clan Hyûga et être capable de protéger ses proches sans hésitation.</p>
+        </div>
+        <div class="obj-card">
+          <h3>Prendre ses responsabilités</h3>
+          <p>Obtenir davantage de responsabilités au sein du clan à mesure que sa compétence sera reconnue.</p>
+        </div>
+        <div class="obj-card">
+          <h3>Dépasser sa timidité</h3>
+          <p>Apprendre à s'imposer lorsqu'une situation l'exigera, sans perdre sa douceur naturelle.</p>
+        </div>
+      </div>
+
+      <div class="obj-group">
+        <span class="eyebrow" style="color:var(--ink-faint)">Long Terme — Devenir Dragon</span>
+        <div class="obj-card">
+          <h3>Devenir une figure de confiance</h3>
+          <p>Rassembler les autres autour des idéaux de la Volonté du Feu et défendre une paix durable au sein de Konoha.</p>
+        </div>
+        <div class="obj-card">
+          <h3>Transmettre l'héritage du temple</h3>
+          <p>Prouver qu'une véritable force ne réside pas uniquement dans le Byakugan, mais aussi dans la capacité à inspirer, protéger et guider les autres.</p>
+        </div>
+        <div class="obj-card">
+          <h3>Faire rayonner le nom du clan</h3>
+          <p>Laisser derrière elle, par ses actes plutôt que par son statut, l'image d'une femme digne, courageuse et dévouée à la protection de Konoha.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><svg class="byakugan" viewBox="0 0 120 120"><g></g></svg></div>
+
+  <!-- Motivations -->
+  <section style="background:var(--bg-alt)">
+    <div class="wrap reveal">
+      <span class="eyebrow">Hors-Roleplay</span>
+      <h2 class="section-title">Motivations <span>Personnelles</span></h2>
+      <div class="lore">
+        <p>
+          J'ai toujours eu une affection particulière pour le clan Hyûga, notamment pour leur image de clan
+          noble, traditionnel et profondément attaché à ses valeurs. J'apprécie particulièrement leur
+          noblesse, leur discipline et le respect qu'ils accordent aux autres.
+        </p>
+        <p>
+          Jouer une membre de la <strong>branche principale</strong> m'intéresse énormément, car cela permet
+          d'explorer la pression liée aux traditions, aux responsabilités et aux attentes du clan — sans
+          chercher à incarner le personnage le plus fort ou le plus impressionnant, mais un personnage qui
+          représente son clan par son comportement, son éducation et sa manière de traiter les autres.
+        </p>
+        <p>
+          Avec Seira, j'aimerais surtout construire une évolution progressive : commencer avec une jeune
+          fille douce, timide et serviable, puis la faire gagner en confiance et en assurance au fil de ses
+          rencontres, de ses entraînements et de ses expériences.
+        </p>
+        <p>
+          Je souhaite également pouvoir m'investir dans la vie du clan, participer à ses activités et créer
+          de véritables relations avec les autres membres, plutôt que de simplement jouer le personnage de
+          manière individuelle.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="kanji">鯉の滝登り</span>
+  Hyûga Seira · Clan Hyûga · Konohagakure<br>
+  ATG — Naruto RP
+</footer>
+
+<script>
+// ---- Byakugan divider SVG (built in JS to keep markup light) ----
+function buildEye(svg){
+  const ns = "http://www.w3.org/2000/svg";
+  const g = svg.querySelector('g');
+  const outer = document.createElementNS(ns,'circle');
+  outer.setAttribute('cx',60); outer.setAttribute('cy',60); outer.setAttribute('r',34);
+  outer.setAttribute('fill','none'); outer.setAttribute('stroke-width','1');
+  g.appendChild(outer);
+
+  const iris = document.createElementNS(ns,'circle');
+  iris.setAttribute('cx',60); iris.setAttribute('cy',60); iris.setAttribute('r',16);
+  iris.setAttribute('class','iris');
+  g.appendChild(iris);
+
+  const pupil = document.createElementNS(ns,'circle');
+  pupil.setAttribute('cx',60); pupil.setAttribute('cy',60); pupil.setAttribute('r',4);
+  pupil.setAttribute('fill','var(--pink-deep)');
+  g.appendChild(pupil);
+
+  const veinCount = 16;
+  for(let i=0;i<veinCount;i++){
+    const angle = (i/veinCount) * Math.PI * 2;
+    const x1 = 60 + Math.cos(angle)*18;
+    const y1 = 60 + Math.sin(angle)*18;
+    const x2 = 60 + Math.cos(angle)*33;
+    const y2 = 60 + Math.sin(angle)*33;
+    const line = document.createElementNS(ns,'line');
+    line.setAttribute('x1',x1); line.setAttribute('y1',y1);
+    line.setAttribute('x2',x2); line.setAttribute('y2',y2);
+    line.setAttribute('class','vein');
+    line.style.transitionDelay = (i*0.02)+'s';
+    g.appendChild(line);
+  }
+}
+document.querySelectorAll('.byakugan').forEach(buildEye);
+
+// ---- Reveal + eye activation on scroll ----
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.classList.add('active');
+    }
+  });
+},{ threshold:0.2 });
+document.querySelectorAll('.reveal, .byakugan').forEach(el=>io.observe(el));
+
+// ---- Falling sakura petals ----
+const petalLayer = document.getElementById('petals');
+const PETAL_COUNT = 22;
+function petalSVG(){
+  return `<svg width="16" height="16" viewBox="0 0 16 16">
+    <path d="M8 1 C 11 1, 14 4, 14 7 C 14 11, 8 15, 8 15 C 8 15, 2 11, 2 7 C 2 4, 5 1, 8 1 Z"
+      fill="${Math.random() > 0.5 ? '#EFB8CB' : '#F3CADB'}" opacity="0.9"/>
+  </svg>`;
+}
+for(let i=0;i<PETAL_COUNT;i++){
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.innerHTML = petalSVG();
+  const left = Math.random()*100;
+  const fallDur = 10 + Math.random()*10;
+  const swayDur = 3 + Math.random()*3;
+  const delay = Math.random()*-20;
+  const scale = 0.6 + Math.random()*0.9;
+  const rotate = Math.random()*360;
+  p.style.left = left+'vw';
+  p.style.transform = `scale(${scale}) rotate(${rotate}deg)`;
+  p.style.animationDuration = `${fallDur}s, ${swayDur}s`;
+  p.style.animationDelay = `${delay}s, ${delay}s`;
+  petalLayer.appendChild(p);
+}
+
+// reduced motion respect
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.petal').forEach(p=>p.style.display='none');
+}
+</script>
+
+</body>
+</html>
